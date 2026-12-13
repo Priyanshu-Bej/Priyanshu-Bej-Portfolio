@@ -15,7 +15,7 @@ const expectAligned = (locator, top = 0) => expect.poll(async () => {
   return Math.abs(box.y - top);
 }).toBeLessThan(3);
 
-for (const route of ["/", "/about", "/projects", "/skills", "/contact", "/privacy-policy", "/terms-and-conditions"]) {
+for (const route of ["/", "/about", "/projects", "/skills", "/contact", "/privacy-policy", "/terms-and-conditions", "/links"]) {
   test(`loads ${route} without runtime errors`, async ({ page }) => {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -298,4 +298,58 @@ test("all artwork loads and project links are unique", async ({ page }) => {
   const abc = page.locator("#projects article").filter({ has: page.getByRole("heading", { name: "ABC Learning", exact: true }) });
   await abc.getByRole("button", { name: "Read case study" }).click();
   await expect(page.getByRole("dialog").getByRole("link", { name: "GitHub" })).toHaveCount(1);
+});
+
+test.describe("link-in-bio page", () => {
+  test("shows the featured app above the fold on a small phone", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto("/links");
+    await expect(page.getByRole("navigation", { name: "Primary navigation" })).toHaveCount(0);
+    const cta = page.getByRole("link", { name: /Get it on Google Play/ });
+    await expect(cta).toBeInViewport({ ratio: 1 });
+    const box = await page.locator("main").boundingBox();
+    expect(box.width).toBeLessThanOrEqual(375);
+  });
+
+  test("tags Play Store links with the campaign referrer", async ({ page }) => {
+    await page.goto("/links");
+    const href = await page.getByRole("link", { name: /Get it on Google Play/ }).getAttribute("href");
+    const url = new URL(href);
+    expect(url.hostname).toBe("play.google.com");
+    expect(url.searchParams.get("id")).toBe("com.priyanshubej.nammakarnataka");
+    const referrer = new URLSearchParams(url.searchParams.get("referrer"));
+    expect(referrer.get("utm_source")).toBe("instagram");
+    expect(referrer.get("utm_campaign")).toBe("namma_karnataka_reels");
+    await expect(page.getByRole("link", { name: /Get it on Google Play/ })).toHaveAttribute("target", "_blank");
+  });
+
+  test("lists connect links and returns to the portfolio", async ({ page }) => {
+    await page.goto("/links/");
+    await expect(page.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", /linkedin\.com/);
+    await expect(page.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", /github\.com/);
+    await expect(page.getByRole("heading", { name: /More apps/ })).toHaveCount(0);
+    await page.getByRole("link", { name: "View full portfolio" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
+  });
+
+  test("copies the email address instead of opening a mail app", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/links");
+    const email = page.getByRole("button", { name: /Copy email/ });
+    await email.click();
+    await expect(email).toContainText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("codewithpriyanshubej@gmail.com");
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  });
+
+  test("uses two columns on desktop with everything above the fold", async ({ page }) => {
+    await page.goto("/links");
+    const cta = page.getByRole("link", { name: /Get it on Google Play/ });
+    const profile = page.getByRole("heading", { level: 1 });
+    await expect(cta).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: /Copy email/ })).toBeInViewport({ ratio: 1 });
+    const [ctaBox, profileBox] = [await cta.boundingBox(), await profile.boundingBox()];
+    expect(ctaBox.x).toBeGreaterThan(profileBox.x + profileBox.width);
+  });
 });
