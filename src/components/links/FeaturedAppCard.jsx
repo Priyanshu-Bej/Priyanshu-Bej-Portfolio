@@ -82,7 +82,7 @@ const FeaturedAppCard = ({ app, href, variants }) => (
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-shimmer group relative mt-5 flex min-h-[56px] lg:mt-8 lg:min-h-[64px] lg:text-lg w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-ink-strong px-5 py-3.5 text-base font-bold text-white shadow-lg transition duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 active:translate-y-0 dark:bg-white dark:text-ink-strong"
+          className="link-shimmer group relative mt-5 flex min-h-[56px] lg:mt-8 lg:min-h-[64px] lg:text-lg w-full items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl bg-ink-strong px-4 py-3.5 text-[15px] xs:gap-3 xs:px-5 xs:text-base font-bold text-white shadow-lg transition duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 active:translate-y-0 dark:bg-white dark:text-ink-strong"
         >
           <SiGoogleplay className="text-xl" aria-hidden="true" />
           <span>{app.cta}</span>
