@@ -307,6 +307,10 @@ test.describe("link-in-bio page", () => {
     await expect(page.getByRole("navigation", { name: "Primary navigation" })).toHaveCount(0);
     const cta = page.getByRole("link", { name: /Get it on Google Play/ });
     await expect(cta).toBeInViewport({ ratio: 1 });
+    // The portfolio card follows the spotlight, ahead of the connect links.
+    const portfolioBox = await page.getByRole("link", { name: /Explore my full portfolio/ }).boundingBox();
+    const linkedInBox = await page.getByRole("link", { name: /LinkedIn/ }).boundingBox();
+    expect(portfolioBox.y).toBeLessThan(linkedInBox.y);
     const box = await page.locator("main").boundingBox();
     expect(box.width).toBeLessThanOrEqual(375);
   });
@@ -328,7 +332,7 @@ test.describe("link-in-bio page", () => {
     await expect(page.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", /linkedin\.com/);
     await expect(page.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", /github\.com/);
     await expect(page.getByRole("heading", { name: /More apps/ })).toHaveCount(0);
-    await page.getByRole("link", { name: "View full portfolio" }).click();
+    await page.getByRole("link", { name: /Explore my full portfolio/ }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
   });
@@ -349,6 +353,7 @@ test.describe("link-in-bio page", () => {
     const profile = page.getByRole("heading", { level: 1 });
     await expect(cta).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole("button", { name: /Copy email/ })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("link", { name: /Explore my full portfolio/ })).toBeInViewport({ ratio: 1 });
     const [ctaBox, profileBox] = [await cta.boundingBox(), await profile.boundingBox()];
     expect(ctaBox.x).toBeGreaterThan(profileBox.x + profileBox.width);
   });

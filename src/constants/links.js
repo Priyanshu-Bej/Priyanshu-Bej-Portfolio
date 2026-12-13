@@ -40,6 +40,13 @@ export const linkPage = {
     href: "https://play.google.com/store/apps/details?id=com.priyanshubej.nammakarnataka",
   },
 
+  // Highlighted card linking to the full portfolio; null hides it.
+  portfolio: {
+    label: "Explore my full portfolio",
+    subtitle: "Projects, experience & more",
+    href: "/",
+  },
+
   connect: [
     {
       id: "linkedin",
