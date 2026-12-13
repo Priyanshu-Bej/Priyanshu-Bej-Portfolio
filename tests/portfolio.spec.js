@@ -65,7 +65,7 @@ test("small screens reveal every project, experience and certificate", async ({ 
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/");
   for (const [selector, count] of [
-    ["#projects article", 6],
+    ["#projects article", 7],
     ["#experience article", 4],
     ["#certifications button.premium-card", 6],
   ]) {
@@ -78,11 +78,11 @@ test("small screens reveal every project, experience and certificate", async ({ 
   }
   const moreProjects = page.getByRole("button", { name: "View all projects" });
   await moreProjects.click();
-  await expect(page.locator("#projects article")).toHaveCount(12);
+  await expect(page.locator("#projects article")).toHaveCount(13);
   await scrollTo(page.locator("#projects article").last());
   await expect(page.locator("#projects article").last()).toHaveCSS("opacity", "1");
   await page.getByRole("button", { name: "Show fewer projects" }).click();
-  await expect(page.locator("#projects article")).toHaveCount(6);
+  await expect(page.locator("#projects article")).toHaveCount(7);
   await page.getByRole("button", { name: "View all credentials" }).click();
   await expect(page.locator("#certifications button.premium-card")).toHaveCount(10);
   await scrollTo(page.locator("#certifications button.premium-card").last());
@@ -142,7 +142,7 @@ for (const route of ["/", "/projects"]) {
       await page.goto(route);
       const projects = page.locator("#projects");
       const intro = projects.locator(":scope > div > div").first();
-      await expect(projects.locator("article")).toHaveCount(6);
+      await expect(projects.locator("article")).toHaveCount(7);
 
       for (const card of await projects.locator("article").all()) {
         // Read the top of each card at a normal viewport position. Visibility

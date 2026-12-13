@@ -260,11 +260,11 @@ export const projects = [
     image: projectLogos["e-sentry-systems"],
     preview: "app-icon",
     facts: [
-      { label: "iOS version", value: "3.1.7" },
-      { label: "iOS updated", value: "Apr 16, 2026" },
+      { label: "iOS version", value: "4.1.4" },
+      { label: "iOS updated", value: "Nov 12, 2026" },
       { label: "Android updated", value: "Apr 18, 2026" },
       { label: "Category", value: "Utilities / Business" },
-      { label: "Minimum iOS", value: "15.6+" },
+      { label: "Minimum iOS", value: "17.2+" },
       { label: "Google Play", value: "50+ downloads" },
       { label: "Privacy", value: "iOS: Data Not Collected" },
       { label: "Price", value: "Free" },
@@ -301,8 +301,8 @@ export const projects = [
     image: projectLogos["iriss-sitewalk"],
     preview: "app-icon",
     facts: [
-      { label: "iOS version", value: "1.1.5" },
-      { label: "iOS updated", value: "May 20, 2026" },
+      { label: "iOS version", value: "1.2.5" },
+      { label: "iOS updated", value: "Oct 28, 2026" },
       { label: "Android updated", value: "May 19, 2026" },
       { label: "Category", value: "Business / Productivity" },
       { label: "Minimum iOS", value: "16.6+" },
@@ -322,6 +322,39 @@ export const projects = [
       {
         label: "Play Store",
         href: "https://play.google.com/store/apps/details?id=com.iriss.sitewalk&hl=en",
+      },
+    ],
+  },
+  {
+    id: "namma-karnataka",
+    title: "Namma Karnataka",
+    category: "Travel & Culture",
+    timeframe: "2026 – Present",
+    description:
+      "Independent companion app for exploring Karnataka's places, food, festivals and crafts, and talking with people in Kannada, all in one place.",
+    impact: [
+      "Built an Explore guide covering 85 places across 9 regions with timings, entry fees, best season, tips, nearby places, one-tap directions and a daily hidden-gem pick.",
+      "Shipped a Talk module with 173 everyday Kannada phrases across 12 situations, natural-voice audio, and on-device English ⇄ Kannada translation with ML Kit.",
+      "Designed with flutter_bloc cubits, Firebase Auth and Firestore role rules, Hive sync, an owner-only Flutter web admin panel, and GitHub Actions CI.",
+    ],
+    tech: ["Flutter", "Bloc", "Firebase", "ML Kit", "Hive", "GitHub Actions"],
+    tags: ["Indie", "Consumer", "Android"],
+    image: projectLogos["namma-karnataka"],
+    preview: "app-icon",
+    facts: [
+      { label: "Category", value: "Travel & Local" },
+      { label: "Platform", value: "Android" },
+      { label: "Launch", value: "Product Hunt" },
+      { label: "Price", value: "Free" },
+    ],
+    links: {
+      live: "https://play.google.com/store/apps/details?id=com.priyanshubej.nammakarnataka",
+      repo: null,
+    },
+    storeLinks: [
+      {
+        label: "Play Store",
+        href: "https://play.google.com/store/apps/details?id=com.priyanshubej.nammakarnataka",
       },
     ],
   },
