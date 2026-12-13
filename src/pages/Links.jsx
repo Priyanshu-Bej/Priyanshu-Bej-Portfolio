@@ -1,10 +1,11 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect } from "react";
-import { FiArrowRight, FiMapPin } from "react-icons/fi";
+import { FiMapPin } from "react-icons/fi";
 import { Link } from "react-router-dom";
 
 import FeaturedAppCard from "../components/links/FeaturedAppCard";
 import LinkRow from "../components/links/LinkRow";
+import PortfolioCard from "../components/links/PortfolioCard";
 import ShareButton from "../components/links/ShareButton";
 import ThemeToggle from "../components/layout/ThemeToggle";
 import { linkPage } from "../constants/links";
@@ -12,7 +13,8 @@ import { withPlayReferrer } from "../utils/storeLinks";
 
 const PAGE_TITLE = "Priyanshu Bej | Links";
 
-const { profile, featured, connect, campaign, source, medium } = linkPage;
+const { profile, featured, portfolio, connect, campaign, source, medium } =
+  linkPage;
 const tags = { source, medium, campaign };
 
 const featuredHref = featured ? withPlayReferrer(featured.href, tags) : null;
@@ -121,15 +123,16 @@ const Links = () => {
             </p>
           </motion.section>
 
-          {showFeatured && (
-            <div className="mt-5 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:self-center">
+          <div className="mt-5 space-y-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center lg:space-y-5">
+            {showFeatured && (
               <FeaturedAppCard
                 app={featured}
                 href={featuredHref}
                 variants={item}
               />
-            </div>
-          )}
+            )}
+            {portfolio && <PortfolioCard {...portfolio} variants={item} />}
+          </div>
 
           {connectLinks.length > 0 && (
             <section
@@ -146,22 +149,6 @@ const Links = () => {
               </ul>
             </section>
           )}
-
-          <motion.div
-            variants={item}
-            className="mt-8 lg:col-start-1 lg:row-start-3 lg:mt-4"
-          >
-            <Link
-              to="/"
-              className="button-secondary group min-h-[52px] w-full rounded-xl"
-            >
-              View full portfolio
-              <FiArrowRight
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
-          </motion.div>
         </div>
 
         <motion.footer
