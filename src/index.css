@@ -321,3 +321,46 @@
     }
   }
 }
+
+@layer components {
+  /* Slow light sweep across the featured app's store button. */
+  .link-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: link-shimmer 3.6s ease-in-out 1.2s infinite;
+    pointer-events: none;
+  }
+
+  .dark .link-shimmer::after {
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(249, 115, 22, 0.22) 50%,
+      transparent 70%
+    );
+  }
+
+  @keyframes link-shimmer {
+    0% {
+      transform: translateX(-120%);
+    }
+    45%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-shimmer::after {
+      animation: none;
+    }
+  }
+}

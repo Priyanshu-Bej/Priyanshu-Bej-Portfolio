@@ -14,6 +14,12 @@ const Skills = lazy(() => import("./pages/Skills"));
 const Contact = lazy(() => import("./pages/Contact"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms"));
+const Links = lazy(() => import("./pages/Links"));
+
+// Routes that render full-screen, outside the portfolio navigation shell.
+const STANDALONE_PATHS = new Set(["/links"]);
+const isStandalonePath = (pathname) =>
+  STANDALONE_PATHS.has(pathname.replace(/\/+$/, "").toLowerCase());
 
 // Mount scrolling with the page, after its lazy content and any exit transition.
 const RoutedPage = ({ component: Component }) => (
@@ -34,8 +40,15 @@ const AppRoutes = () => {
         <Route path="/projects" element={<RoutedPage component={Projects} />} />
         <Route path="/skills" element={<RoutedPage component={Skills} />} />
         <Route path="/contact" element={<RoutedPage component={Contact} />} />
-        <Route path="/privacy-policy" element={<RoutedPage component={PrivacyPolicy} />} />
-        <Route path="/terms-and-conditions" element={<RoutedPage component={Terms} />} />
+        <Route
+          path="/privacy-policy"
+          element={<RoutedPage component={PrivacyPolicy} />}
+        />
+        <Route
+          path="/terms-and-conditions"
+          element={<RoutedPage component={Terms} />}
+        />
+        <Route path="/links" element={<RoutedPage component={Links} />} />
         <Route path="*" element={<RoutedPage component={Home} />} />
       </Routes>
     </AnimatePresence>
@@ -49,7 +62,8 @@ const ScrollManager = () => {
     if (typeof window === "undefined") return;
 
     const frame = requestAnimationFrame(() => {
-      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+        .matches
         ? "instant"
         : "smooth";
       if (hash) {
@@ -59,7 +73,9 @@ const ScrollManager = () => {
         } catch {
           // An invalid URL escape should not prevent the page from rendering.
         }
-        document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
+        document
+          .getElementById(id)
+          ?.scrollIntoView({ behavior, block: "start" });
       } else {
         window.scrollTo({ top: 0, behavior });
       }
@@ -70,29 +86,43 @@ const ScrollManager = () => {
   return null;
 };
 
-const App = () => (
-  <div className="relative min-h-screen overflow-x-clip bg-canvas-light text-ink-base antialiased dark:bg-canvas-dark dark:text-ink-inverse">
-    <ScrollProgress />
-    <BackToTopButton />
-    <Navbar />
+const App = () => {
+  const { pathname } = useLocation();
 
-    <a
-      href="#app-content"
-      className="absolute left-4 top-4 z-[90] -translate-y-16 rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition focus:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
-    >
-      Skip to content
-    </a>
+  if (isStandalonePath(pathname)) {
+    return (
+      <div className="relative min-h-screen bg-canvas-light text-ink-base antialiased dark:bg-canvas-dark dark:text-ink-inverse">
+        <Suspense fallback={null}>
+          <AppRoutes />
+        </Suspense>
+      </div>
+    );
+  }
 
-    <main
-      id="app-content"
-      className="relative flex min-h-screen flex-col pt-20 lg:pl-[19rem] lg:pt-0"
-    >
-      <Suspense fallback={null}>
-        <AppRoutes />
-      </Suspense>
-      <Footer />
-    </main>
-  </div>
-);
+  return (
+    <div className="relative min-h-screen overflow-x-clip bg-canvas-light text-ink-base antialiased dark:bg-canvas-dark dark:text-ink-inverse">
+      <ScrollProgress />
+      <BackToTopButton />
+      <Navbar />
+
+      <a
+        href="#app-content"
+        className="absolute left-4 top-4 z-[90] -translate-y-16 rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition focus:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+      >
+        Skip to content
+      </a>
+
+      <main
+        id="app-content"
+        className="relative flex min-h-screen flex-col pt-20 lg:pl-[19rem] lg:pt-0"
+      >
+        <Suspense fallback={null}>
+          <AppRoutes />
+        </Suspense>
+        <Footer />
+      </main>
+    </div>
+  );
+};
 
 export default App;
