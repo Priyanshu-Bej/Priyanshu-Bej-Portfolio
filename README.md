@@ -144,7 +144,7 @@ https://your-domain.com/sitemap.xml
 ```
 
 4. Use URL Inspection for the homepage and request indexing.
-5. When a custom domain is added, update these files from `priyanshubej.vercel.app` to the final domain:
+5. The site is served at `https://www.priyanshubej.com` (the bare `priyanshubej.com` redirects there). If the domain changes, update it in:
 
 ```text
 index.html
