@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://priyanshubej.vercel.app/sitemap.xml
+Sitemap: https://www.priyanshubej.com/sitemap.xml
