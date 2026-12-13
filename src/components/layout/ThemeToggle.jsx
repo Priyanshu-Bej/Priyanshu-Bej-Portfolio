@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FiMoon, FiSun } from "react-icons/fi";
 
 import { useTheme } from "../../context/ThemeContext";
@@ -7,7 +7,7 @@ const ThemeToggle = () => {
   const { isDark, toggleTheme } = useTheme();
 
   return (
-    <motion.button
+    <m.button
       type="button"
       onClick={toggleTheme}
       aria-pressed={isDark}
@@ -16,7 +16,7 @@ const ThemeToggle = () => {
       className="icon-button"
     >
       {isDark ? <FiSun className="text-lg" /> : <FiMoon className="text-lg" />}
-    </motion.button>
+    </m.button>
   );
 };
 

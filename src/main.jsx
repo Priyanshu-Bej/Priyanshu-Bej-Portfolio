@@ -1,3 +1,4 @@
+import { domAnimation, LazyMotion } from "framer-motion";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
@@ -10,7 +11,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ThemeProvider>
       <BrowserRouter>
-        <App />
+        {/* Loads only the animation features this site uses (no drag or layout). */}
+        <LazyMotion features={domAnimation} strict>
+          <App />
+        </LazyMotion>
       </BrowserRouter>
     </ThemeProvider>
   </React.StrictMode>

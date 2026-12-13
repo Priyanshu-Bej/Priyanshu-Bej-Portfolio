@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const logoTileSizes = {
   card: "max-w-[220px] md:max-w-[250px]",
@@ -89,9 +89,7 @@ const detectLogoSurfaceProfile = (image, onResolved) => {
 };
 
 const ProjectArtwork = ({ project, variant = "card" }) => {
-  const isLogoPreview = project.preview === "app-icon";
   const motionProps = variant === "card" ? cardHover : {};
-  const altText = `${project.title} app ${isLogoPreview ? "logo" : "preview"}`;
   const [logoProfile, setLogoProfile] = useState(defaultLogoProfile);
 
   return (
@@ -103,56 +101,37 @@ const ProjectArtwork = ({ project, variant = "card" }) => {
       <div className="absolute bottom-0 right-0 h-24 w-px bg-brand-secondary dark:bg-brand-primary" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_16%_18%,rgba(37,99,235,0.12),transparent_44%),radial-gradient(circle_at_86%_84%,rgba(20,184,166,0.14),transparent_42%)]" />
 
-      {isLogoPreview ? (
-        <motion.div
-          className={`relative mx-auto flex h-full w-full ${logoTileSizes[variant]} items-center justify-center`}
-          {...motionProps}
-        >
-          <div className="pointer-events-none absolute -inset-6 rounded-[2.8rem] bg-gradient-to-br from-brand-primary/10 via-transparent to-brand-secondary/10 blur-2xl" />
-          <div className="relative w-full rounded-[2.5rem] border-[7px] border-ink-strong/92 bg-ink-strong p-1 shadow-[0_24px_54px_-38px_rgba(17,17,17,0.56)] dark:border-black">
-            <div className="absolute left-1/2 top-2 z-10 h-1 w-14 -translate-x-1/2 rounded-full bg-white/20" />
-            <div className="pointer-events-none absolute inset-x-10 top-2.5 h-2 rounded-full bg-white/10 blur-sm" />
+      <m.div
+        className={`relative mx-auto flex h-full w-full ${logoTileSizes[variant]} items-center justify-center`}
+        {...motionProps}
+      >
+        <div className="pointer-events-none absolute -inset-6 rounded-[2.8rem] bg-gradient-to-br from-brand-primary/10 via-transparent to-brand-secondary/10 blur-2xl" />
+        <div className="relative w-full rounded-[2.5rem] border-[7px] border-ink-strong/92 bg-ink-strong p-1 shadow-[0_24px_54px_-38px_rgba(17,17,17,0.56)] dark:border-black">
+          <div className="absolute left-1/2 top-2 z-10 h-1 w-14 -translate-x-1/2 rounded-full bg-white/20" />
+          <div className="pointer-events-none absolute inset-x-10 top-2.5 h-2 rounded-full bg-white/10 blur-sm" />
+          <div
+            className={`relative aspect-[9/16] overflow-hidden rounded-[1.88rem] border ${
+              logoProfile.tone === "dark"
+                ? "border-white/10 bg-ink-strong"
+                : "border-line-light/55 bg-white"
+            }`}
+          >
             <div
-              className={`relative aspect-[9/16] overflow-hidden rounded-[1.88rem] border ${
-                logoProfile.tone === "dark"
-                  ? "border-white/10 bg-ink-strong"
-                  : "border-line-light/55 bg-white"
-              }`}
-            >
-              <div
-                className="pointer-events-none absolute inset-0 scale-110 blur-2xl"
-                style={{
-                  background: `radial-gradient(circle at 18% 16%, rgb(${logoProfile.accent} / 0.34), transparent 46%), radial-gradient(circle at 82% 84%, rgb(${logoProfile.accent} / 0.20), transparent 42%)`,
-                }}
-              />
-              <img
-                src={project.image}
-                alt={altText}
-                loading="lazy"
-                onLoad={(event) => detectLogoSurfaceProfile(event.currentTarget, setLogoProfile)}
-                className="absolute inset-0 z-[1] m-auto aspect-square w-[76%] rounded-[20%] object-contain drop-shadow-[0_10px_18px_rgba(17,17,17,0.14)]"
-              />
-            </div>
+              className="pointer-events-none absolute inset-0 scale-110 blur-2xl"
+              style={{
+                background: `radial-gradient(circle at 18% 16%, rgb(${logoProfile.accent} / 0.34), transparent 46%), radial-gradient(circle at 82% 84%, rgb(${logoProfile.accent} / 0.20), transparent 42%)`,
+              }}
+            />
+            <img
+              src={project.image}
+              alt={`${project.title} app logo`}
+              loading="lazy"
+              onLoad={(event) => detectLogoSurfaceProfile(event.currentTarget, setLogoProfile)}
+              className="absolute inset-0 z-[1] m-auto aspect-square w-[76%] rounded-[20%] object-contain drop-shadow-[0_10px_18px_rgba(17,17,17,0.14)]"
+            />
           </div>
-        </motion.div>
-      ) : (
-        <motion.div
-          className="mx-auto flex h-full max-w-[285px] items-center justify-center"
-          {...motionProps}
-        >
-          <div className="relative w-full rounded-[2.35rem] border-[9px] border-ink-strong/95 bg-ink-strong p-1 shadow-[0_24px_54px_-38px_rgba(17,17,17,0.56)] dark:border-black">
-            <div className="absolute left-1/2 top-2 z-10 h-1 w-14 -translate-x-1/2 rounded-full bg-white/20" />
-            <div className="aspect-[9/16] overflow-hidden rounded-[1.72rem] bg-white">
-              <img
-                src={project.image}
-                alt={altText}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </div>
-        </motion.div>
-      )}
+        </div>
+      </m.div>
     </div>
   );
 };

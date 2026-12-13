@@ -1,9 +1,9 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
 import { SiGoogleplay } from "react-icons/si";
 
 const FeaturedAppCard = ({ app, href, variants }) => (
-  <motion.section
+  <m.section
     variants={variants}
     aria-labelledby="featured-app-title"
     className="relative rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 p-[1.5px] shadow-[0_28px_60px_-30px_rgba(229,57,53,0.7)]"
@@ -94,7 +94,7 @@ const FeaturedAppCard = ({ app, href, variants }) => (
         </a>
       </div>
     </div>
-  </motion.section>
+  </m.section>
 );
 
 export default FeaturedAppCard;

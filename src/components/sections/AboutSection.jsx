@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 import { aboutContent, educationTimeline, experienceTimeline } from "../../constants";
 import useParallax from "../../hooks/useParallax";
@@ -12,13 +12,9 @@ const TimelineIcon = ({ icon: Icon }) =>
     </span>
   ) : null;
 
-const EducationLogo = ({ item, large = false }) =>
+const EducationLogo = ({ item }) =>
   item.logo ? (
-    <span
-      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-line-light bg-white p-2 shadow-subtle dark:border-white/15 dark:bg-white ${
-        large ? "h-20 w-20" : "h-14 w-14"
-      }`}
-    >
+    <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line-light bg-white p-2 shadow-subtle dark:border-white/15 dark:bg-white">
       <img
         src={item.logo}
         alt={item.logoAlt || `${item.school} logo`}
@@ -30,22 +26,19 @@ const EducationLogo = ({ item, large = false }) =>
     <TimelineIcon icon={item.icon} />
   );
 
-const ExperienceLogo = ({ item }) =>
-  item.logo ? (
-    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-line-light bg-white p-2 shadow-subtle dark:border-white/15">
-      <img
-        src={item.logo}
-        alt={item.logoAlt || `${item.company} logo`}
-        className="h-full w-full object-contain"
-        loading="lazy"
-      />
-    </span>
-  ) : (
-    <TimelineIcon icon={item.icon} />
-  );
+const ExperienceLogo = ({ item }) => (
+  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-line-light bg-white p-2 shadow-subtle dark:border-white/15">
+    <img
+      src={item.logo}
+      alt={item.logoAlt}
+      className="h-full w-full object-contain"
+      loading="lazy"
+    />
+  </span>
+);
 
 const ExperienceRoleCard = ({ role, companyLogo, companyLogoAlt, company }) => {
-  const isCurrent = role.current || role.label === "Current role";
+  const isCurrent = Boolean(role.current);
 
   return (
     <div
@@ -104,7 +97,7 @@ const ExperienceRoleCard = ({ role, companyLogo, companyLogoAlt, company }) => {
 };
 
 const ExperienceRow = ({ item, index }) => (
-  <motion.article
+  <m.article
     variants={fadeInUp(0.04 * index, 14)}
     initial="hidden"
     whileInView="show"
@@ -158,11 +151,11 @@ const ExperienceRow = ({ item, index }) => (
             </p>
           ))}
     </div>
-  </motion.article>
+  </m.article>
 );
 
 const EducationItem = ({ item, index }) => (
-  <motion.article
+  <m.article
     variants={fadeInUp(0.04 * index, 12)}
     className={`relative grid gap-5 border-t py-6 md:grid-cols-[4rem,1fr] ${
       item.current
@@ -204,7 +197,7 @@ const EducationItem = ({ item, index }) => (
         </div>
       ) : null}
     </div>
-  </motion.article>
+  </m.article>
 );
 
 const ExperienceModelCard = () => {
@@ -268,18 +261,18 @@ const AboutSection = () => {
       aria-labelledby="about-title"
     >
       <div className="grid lg:grid-cols-[0.9fr,1.1fr]">
-        <motion.div
+        <m.div
           variants={staggered()}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: "some" }}
           className="section-grid-lines border-b border-line-light bg-canvas-light px-5 py-14 dark:border-line-dark dark:bg-canvas-dark sm:px-8 lg:self-start lg:border-b-0 lg:border-r lg:px-12 lg:py-20"
         >
-          <motion.p variants={fadeInUp(0.05, 14)} className="eyebrow">
+          <m.p variants={fadeInUp(0.05, 14)} className="eyebrow">
             Profile
-          </motion.p>
-          <motion.div style={{ y: titleY }}>
-            <motion.h2
+          </m.p>
+          <m.div style={{ y: titleY }}>
+            <m.h2
               id="about-title"
               variants={fadeInUp(0.1, 16)}
               className="mt-6 text-balance text-[clamp(2.4rem,7vw,6.5rem)] font-extrabold leading-[0.9]"
@@ -287,18 +280,18 @@ const AboutSection = () => {
               <ScrambleText duration={900} delay={100}>
                 {headline}
               </ScrambleText>
-            </motion.h2>
-          </motion.div>
-          <motion.p
+            </m.h2>
+          </m.div>
+          <m.p
             variants={fadeInUp(0.16, 16)}
             className="mt-8 max-w-2xl text-pretty text-lg text-ink-muted dark:text-ink-inverse/80"
           >
             {body}
-          </motion.p>
-        </motion.div>
+          </m.p>
+        </m.div>
 
         <div className="px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-          <motion.div
+          <m.div
             variants={fadeInUp(0.12, 16)}
             initial="hidden"
             whileInView="show"
@@ -336,9 +329,9 @@ const AboutSection = () => {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             variants={staggered(0.08, 0.12)}
             initial="hidden"
             whileInView="show"
@@ -346,7 +339,7 @@ const AboutSection = () => {
             className="mt-8 grid gap-0 border-y border-line-light dark:border-line-dark"
           >
             {qualities.map(({ title, description }, index) => (
-              <motion.div
+              <m.div
                 key={title}
                 variants={fadeInUp(0.04 * index, 14)}
                 className="grid gap-4 border-b border-line-light py-6 last:border-b-0 dark:border-line-dark md:grid-cols-[5rem,1fr]"
@@ -360,9 +353,9 @@ const AboutSection = () => {
                     {description}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
@@ -370,7 +363,7 @@ const AboutSection = () => {
         id="experience"
         className="scroll-mt-24 border-t border-line-light bg-surface-elevated dark:border-line-dark dark:bg-surface-dark lg:scroll-mt-0"
       >
-        <motion.div
+        <m.div
           variants={staggered(0.08, 0.12)}
           initial="hidden"
           whileInView="show"
@@ -402,10 +395,10 @@ const AboutSection = () => {
               />
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
-      <motion.div
+      <m.div
         id="education"
         variants={staggered(0.06, 0.12)}
         initial="hidden"
@@ -432,7 +425,7 @@ const AboutSection = () => {
             <EducationItem key={`${item.school}-${item.period}`} item={item} index={index} />
           ))}
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 };

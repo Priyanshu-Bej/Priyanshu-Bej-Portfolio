@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 
 import { projects } from "../../constants";
@@ -31,7 +31,7 @@ const ProjectsSection = () => {
       aria-labelledby="projects-title"
     >
       <div className="border-y border-line-light dark:border-line-dark">
-        <motion.div
+        <m.div
           variants={staggered()}
           initial="hidden"
           whileInView="show"
@@ -39,19 +39,19 @@ const ProjectsSection = () => {
           className="section-grid-lines grid gap-8 bg-surface-elevated px-5 py-14 dark:bg-surface-dark sm:px-8 lg:grid-cols-[0.75fr,1.25fr] lg:px-12 lg:py-20"
         >
           <div>
-            <motion.p variants={fadeInUp(0.05, 14)} className="eyebrow">
+            <m.p variants={fadeInUp(0.05, 14)} className="eyebrow">
               Engineered Work
-            </motion.p>
-            <motion.p
+            </m.p>
+            <m.p
               variants={fadeInUp(0.1, 16)}
               className="mt-6 max-w-sm text-sm text-ink-muted dark:text-ink-inverse/80"
             >
               Product builds shaped through architecture, constraints, and real
               user workflows.
-            </motion.p>
+            </m.p>
           </div>
-          <motion.div style={{ y: titleY }}>
-            <motion.h2
+          <m.div style={{ y: titleY }}>
+            <m.h2
               id="projects-title"
               variants={fadeInUp(0.12, 16)}
               className="max-w-5xl text-balance text-[clamp(2.6rem,7vw,7.5rem)] font-extrabold leading-[0.9]"
@@ -59,9 +59,9 @@ const ProjectsSection = () => {
               <ScrambleText duration={900} delay={100}>
                 Case studies built around decisions, not decoration.
               </ScrambleText>
-            </motion.h2>
-          </motion.div>
-        </motion.div>
+            </m.h2>
+          </m.div>
+        </m.div>
 
         <div>
           {featuredProjects.map((project, index) => (
@@ -99,7 +99,7 @@ const ProjectsSection = () => {
 
         <AnimatePresence initial={false}>
           {showAllProjects && (
-            <motion.div
+            <m.div
               key="additional-projects"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -114,7 +114,7 @@ const ProjectsSection = () => {
                   onOpen={setSelectedProject}
                 />
               ))}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

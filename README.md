@@ -83,7 +83,9 @@ VITE_EMAILJS_PUBLIC_KEY=your_public_key
 Most portfolio content lives in:
 
 ```text
-src/constants/index.js
+src/constants/index.js   # projects, experience, education, skills, certifications
+src/constants/site.js    # navigation, hero, social links and contact details
+src/constants/links.js   # the /links link-in-bio page
 ```
 
 Common updates:
@@ -91,7 +93,7 @@ Common updates:
 - Projects: edit the `projects` array.
 - Featured work: keep strong projects visible by default. Add `featured: false` for smaller apps that should stay under **View all projects**.
 - Certifications: add certificate data in `certificationShowcase`, then place images in `src/assets/certifications/`.
-- Social links: update `heroContent`.
+- Social links and contact details: update `heroContent`, `socialLinks` and `contactChannels` in `site.js`.
 
 ## Design Notes
 

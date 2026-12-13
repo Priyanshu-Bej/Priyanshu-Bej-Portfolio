@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const pageVariants = {
   initial: { opacity: 0, y: 10 },
@@ -7,7 +7,7 @@ const pageVariants = {
 };
 
 const PageContainer = ({ children, className }) => (
-  <motion.div
+  <m.div
     variants={pageVariants}
     initial="initial"
     animate="animate"
@@ -16,7 +16,7 @@ const PageContainer = ({ children, className }) => (
     className={`relative w-full ${className ?? ""}`}
   >
     {children}
-  </motion.div>
+  </m.div>
 );
 
 export default PageContainer;

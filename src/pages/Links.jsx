@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { useEffect } from "react";
 import { FiMapPin } from "react-icons/fi";
 import { Link } from "react-router-dom";
@@ -64,7 +64,7 @@ const Links = () => {
         className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(37,99,235,0.14),transparent_70%)] dark:bg-[radial-gradient(60%_60%_at_50%_0%,rgba(20,184,166,0.14),transparent_70%)]"
       />
 
-      <motion.main
+      <m.main
         id="app-content"
         variants={container}
         initial="initial"
@@ -72,7 +72,7 @@ const Links = () => {
         exit="exit"
         className="relative mx-auto flex min-h-screen w-full max-w-md flex-col px-5 pb-10 pt-5 xs:px-6 lg:max-w-6xl lg:px-10 lg:pb-8 lg:pt-8"
       >
-        <motion.header
+        <m.header
           variants={item}
           className="flex items-center justify-between"
         >
@@ -90,10 +90,10 @@ const Links = () => {
             />
             <ThemeToggle />
           </div>
-        </motion.header>
+        </m.header>
 
         <div className="flex flex-1 flex-col lg:mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:content-center lg:gap-x-16 xl:gap-x-24">
-          <motion.section
+          <m.section
             variants={item}
             className="-mt-2 flex flex-col items-center text-center sm:mt-2 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:items-start lg:text-left"
           >
@@ -121,7 +121,7 @@ const Links = () => {
             <p className="mt-2 max-w-sm text-sm meta-text text-balance lg:mt-3 lg:max-w-md lg:text-base">
               {profile.bio}
             </p>
-          </motion.section>
+          </m.section>
 
           <div className="mt-5 space-y-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center lg:space-y-5">
             {showFeatured && (
@@ -139,9 +139,9 @@ const Links = () => {
               aria-labelledby="links-connect"
               className="mt-8 lg:col-start-1 lg:row-start-2"
             >
-              <motion.div variants={item}>
+              <m.div variants={item}>
                 <SectionLabel id="links-connect">Connect</SectionLabel>
-              </motion.div>
+              </m.div>
               <ul className="space-y-3">
                 {connectLinks.map(({ id, ...link }) => (
                   <LinkRow key={id} {...link} variants={item} />
@@ -151,13 +151,13 @@ const Links = () => {
           )}
         </div>
 
-        <motion.footer
+        <m.footer
           variants={item}
           className="mt-8 text-center text-xs meta-text lg:mt-10"
         >
           © {new Date().getFullYear()} {profile.name}
-        </motion.footer>
-      </motion.main>
+        </m.footer>
+      </m.main>
     </div>
   );
 };

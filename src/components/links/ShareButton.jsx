@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { FiShare2 } from "react-icons/fi";
 
@@ -36,7 +36,7 @@ const ShareButton = ({ title, text }) => {
 
   return (
     <div className="relative">
-      <motion.button
+      <m.button
         type="button"
         onClick={share}
         whileTap={{ scale: 0.94 }}
@@ -44,21 +44,21 @@ const ShareButton = ({ title, text }) => {
         className="icon-button"
       >
         <FiShare2 className="text-lg" aria-hidden="true" />
-      </motion.button>
+      </m.button>
       <div
         aria-live="polite"
         className="pointer-events-none absolute right-0 top-12 z-10"
       >
         <AnimatePresence>
           {message && (
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               className="whitespace-nowrap rounded-md bg-ink-strong px-3 py-1.5 text-xs font-semibold text-white shadow-lift dark:bg-ink-inverse dark:text-ink-strong"
             >
               {message}
-            </motion.p>
+            </m.p>
           )}
         </AnimatePresence>
       </div>

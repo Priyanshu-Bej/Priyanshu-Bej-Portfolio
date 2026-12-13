@@ -1,5 +1,5 @@
 import { getProjectLinks } from "../../utils/projectLinks";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
 
 import { fadeInUp } from "../../utils/animations";
@@ -22,7 +22,7 @@ const ProjectCard = ({ project, index, onOpen }) => {
   const chips = [...new Set([...tags, ...tech])].slice(0, 8);
 
   return (
-    <motion.article
+    <m.article
       variants={fadeInUp(0.04, 18)}
       initial="hidden"
       whileInView="show"
@@ -112,7 +112,7 @@ const ProjectCard = ({ project, index, onOpen }) => {
           </div>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 };
 

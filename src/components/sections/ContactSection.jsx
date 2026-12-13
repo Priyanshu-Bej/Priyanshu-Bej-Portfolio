@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   FiCheckCircle,
   FiGithub,
@@ -13,6 +13,7 @@ import {
 import { contactChannels, socialLinks } from "../../constants";
 import useParallax from "../../hooks/useParallax";
 import { fadeInUp, staggered } from "../../utils/animations";
+import { copyText } from "../../utils/clipboard";
 import ScrambleText from "../common/ScrambleText";
 
 const initialForm = {
@@ -95,7 +96,7 @@ const ContactSection = () => {
 
   const handleCopy = async (value) => {
     try {
-      await navigator.clipboard.writeText(value);
+      await copyText(value);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (error) {
@@ -111,7 +112,7 @@ const ContactSection = () => {
       aria-labelledby="contact-title"
     >
       <div className="grid lg:grid-cols-[0.95fr,1.05fr]">
-        <motion.div
+        <m.div
           variants={staggered()}
           initial="hidden"
           whileInView="show"
@@ -119,11 +120,11 @@ const ContactSection = () => {
           className="section-grid-lines section-grid-lines-inverse flex min-h-[70vh] flex-col justify-between border-b border-white/20 bg-ink-strong px-5 py-12 dark:bg-black sm:px-8 lg:self-start lg:border-b-0 lg:border-r lg:px-12 lg:py-16"
         >
           <div>
-            <motion.p variants={fadeInUp(0.05, 14)} className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary">
+            <m.p variants={fadeInUp(0.05, 14)} className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary">
               Contact
-            </motion.p>
-            <motion.div style={{ y: titleY }}>
-              <motion.h2
+            </m.p>
+            <m.div style={{ y: titleY }}>
+              <m.h2
                 id="contact-title"
                 variants={fadeInUp(0.1, 16)}
                 className="mt-8 max-w-4xl text-balance text-[clamp(3rem,9vw,8rem)] font-extrabold leading-[0.88] text-white"
@@ -131,11 +132,11 @@ const ContactSection = () => {
                 <ScrambleText duration={820} delay={100}>
                   Send the brief. I will map the build.
                 </ScrambleText>
-              </motion.h2>
-            </motion.div>
+              </m.h2>
+            </m.div>
           </div>
 
-          <motion.div variants={fadeInUp(0.18, 16)} className="mt-12 grid gap-4 sm:grid-cols-3">
+          <m.div variants={fadeInUp(0.18, 16)} className="mt-12 grid gap-4 sm:grid-cols-3">
             {contactChannels.map((channel) => {
               const iconMap = {
                 email: <FiMail />,
@@ -170,10 +171,10 @@ const ContactSection = () => {
                 </div>
               );
             })}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
-        <motion.form
+        <m.form
           variants={fadeInUp(0.14, 16)}
           initial="hidden"
           whileInView="show"
@@ -290,7 +291,7 @@ const ContactSection = () => {
               })}
             </div>
           </div>
-        </motion.form>
+        </m.form>
       </div>
     </section>
   );

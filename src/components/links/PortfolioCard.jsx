@@ -1,10 +1,10 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FiArrowRight, FiLayers } from "react-icons/fi";
 import { Link } from "react-router-dom";
 
 /** Highlighted call to action that leads from the link page into the portfolio. */
 const PortfolioCard = ({ label, subtitle, href, variants }) => (
-  <motion.div variants={variants}>
+  <m.div variants={variants}>
     <Link
       to={href}
       className="group flex min-h-[72px] w-full items-center gap-4 rounded-xl border-2 border-brand-primary bg-surface-elevated p-3 pr-4 shadow-subtle transition duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary active:translate-y-0 dark:border-brand-secondary dark:bg-surface-dark dark:shadow-dark-subtle dark:focus-visible:outline-brand-secondary"
@@ -30,7 +30,7 @@ const PortfolioCard = ({ label, subtitle, href, variants }) => (
         <FiArrowRight />
       </span>
     </Link>
-  </motion.div>
+  </m.div>
 );
 
 export default PortfolioCard;

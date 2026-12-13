@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 const focusableSelector =
   'a[href], button, input, select, textarea, [tabindex]';
@@ -58,7 +58,7 @@ const Modal = ({ children, labelledBy, onClose, className = "" }) => {
   }, [onClose]);
 
   return createPortal(
-    <motion.div
+    <m.div
       className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto overscroll-contain bg-black/60 p-4 backdrop-blur-sm sm:p-6 lg:items-center lg:p-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -68,7 +68,7 @@ const Modal = ({ children, labelledBy, onClose, className = "" }) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <motion.div
+      <m.div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
@@ -81,8 +81,8 @@ const Modal = ({ children, labelledBy, onClose, className = "" }) => {
         transition={{ duration: reduceMotion ? 0 : 0.24 }}
       >
         {children}
-      </motion.div>
-    </motion.div>,
+      </m.div>
+    </m.div>,
     document.body,
   );
 };

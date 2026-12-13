@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiCheck, FiCopy } from "react-icons/fi";
 import { Link } from "react-router-dom";
@@ -122,7 +122,7 @@ const LinkRow = ({ href, copy, label, subtitle, icon, variants }) => {
     );
   }
 
-  return <motion.li variants={variants}>{row}</motion.li>;
+  return <m.li variants={variants}>{row}</m.li>;
 };
 
 export default LinkRow;

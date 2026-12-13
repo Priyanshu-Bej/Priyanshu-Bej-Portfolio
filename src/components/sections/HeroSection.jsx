@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   FiCheck,
   FiCopy,
@@ -18,6 +18,7 @@ import {
   skillIcons,
 } from "../../constants";
 import { fadeInUp, staggered } from "../../utils/animations";
+import { copyText } from "../../utils/clipboard";
 import ScrambleText from "../common/ScrambleText";
 
 const getCapabilityTags = (value) =>
@@ -43,16 +44,9 @@ const HeroSection = () => {
   const asideY = useTransform(scrollYProgress, [0, 1], [0, -44]);
   const titleY = useTransform(scrollYProgress, [0, 1], [0, -18]);
   const accentOpacity = useTransform(scrollYProgress, [0, 0.8], [0.9, 0.36]);
-  const {
-    eyebrow,
-    bio = [],
-    availability,
-    location,
-    linkedin,
-    secondaryAction,
-  } = heroContent;
+  const { eyebrow, availability, location, linkedin, secondaryAction } = heroContent;
 
-  const featuredProjects = projects.slice(0, 3);
+  const visibleFeaturedProjects = projects.slice(0, 2);
   const currentEducation = educationTimeline.find((item) => item.current);
   const capabilityTags = getCapabilityTags(availability);
   const visibleCapabilityTags = capabilityTags.slice(0, 3);
@@ -70,15 +64,11 @@ const HeroSection = () => {
     label: skill,
     Icon: iconBySkill.get(skill.toLowerCase()) || null,
   })).filter(({ Icon }) => Boolean(Icon));
-  const primaryBio = bio[0];
-  const visibleFeaturedProjects = featuredProjects.slice(0, 2);
-  const emailAddress =
-    contactChannels.find((channel) => channel.type === "email")?.value ||
-    "codewithpriyanshubej@gmail.com";
+  const emailAddress = contactChannels.find((channel) => channel.type === "email").value;
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(emailAddress);
+      await copyText(emailAddress);
       setEmailCopied(true);
       window.setTimeout(() => setEmailCopied(false), 1400);
     } catch {
@@ -138,11 +128,11 @@ const HeroSection = () => {
       aria-labelledby="hero-title"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div
+        <m.div
           className="hero-ambient-layer absolute -inset-x-10 top-0 h-[135%]"
           style={{ opacity: shouldReduceMotion ? 0.72 : accentOpacity, y: shouldReduceMotion ? 0 : backgroundY }}
         />
-        <motion.div
+        <m.div
           className="hero-grid-layer absolute -inset-x-8 -top-16 h-[145%] opacity-70 dark:opacity-60"
           style={{ y: shouldReduceMotion ? 0 : gridY }}
         />
@@ -150,7 +140,7 @@ const HeroSection = () => {
       </div>
 
       <div className="relative grid min-h-screen lg:grid-cols-[minmax(0,1fr),17rem]">
-        <motion.div
+        <m.div
           variants={staggered(0.08, 0.08)}
           initial="hidden"
           animate="show"
@@ -158,7 +148,7 @@ const HeroSection = () => {
           style={{ y: shouldReduceMotion ? 0 : contentY }}
         >
           <div className="min-w-0">
-            <motion.div
+            <m.div
               variants={fadeInUp(0, 14)}
               className="w-full max-w-4xl"
             >
@@ -185,10 +175,10 @@ const HeroSection = () => {
                   )}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div style={{ y: shouldReduceMotion ? 0 : titleY }}>
-              <motion.h1
+            <m.div style={{ y: shouldReduceMotion ? 0 : titleY }}>
+              <m.h1
                 id="hero-title"
                 variants={fadeInUp(0.04, 18)}
                 className="mt-9 max-w-full overflow-hidden text-[clamp(1.85rem,7.8vw,7rem)] font-extrabold leading-[0.98] [overflow-wrap:anywhere] sm:mt-10 sm:text-balance sm:leading-[0.95] lg:mt-12"
@@ -199,26 +189,11 @@ const HeroSection = () => {
                 <ScrambleText className="hidden sm:block hero-title-scramble" duration={1360} delay={180}>
                   Products engineered for performance, reliability, and scale.
                 </ScrambleText>
-              </motion.h1>
-            </motion.div>
+              </m.h1>
+            </m.div>
 
-            <motion.div
-              variants={fadeInUp(0.1, 18)}
-              className={`mt-9 ${
-                primaryBio
-                  ? "grid min-w-0 gap-7 lg:grid-cols-[0.92fr,1.08fr] lg:items-start lg:gap-10"
-                  : ""
-              }`}
-            >
-              {primaryBio && (
-                <div className="border-l border-brand-primary pl-6 pr-1 dark:border-brand-secondary lg:pr-3">
-                  <div className="max-w-xl text-sm leading-relaxed text-ink-muted dark:text-ink-inverse/80 md:text-base">
-                    <p>{primaryBio}</p>
-                  </div>
-                </div>
-              )}
-
-              <div className={`min-w-0 ${primaryBio ? "lg:pl-1" : ""}`}>
+            <m.div variants={fadeInUp(0.1, 18)} className="mt-9">
+              <div className="min-w-0">
                 <div
                   ref={marqueeShellRef}
                   className="skills-marquee relative w-full overflow-hidden rounded-md border border-line-light bg-surface-elevated px-2 py-2.5 dark:border-white/15 dark:bg-surface-dark-elevated"
@@ -238,9 +213,9 @@ const HeroSection = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               variants={fadeInUp(0.18, 16)}
               className="mt-5 sm:mt-6"
             >
@@ -260,11 +235,11 @@ const HeroSection = () => {
                   I build end-to-end products across mobile, IoT, AI, and hybrid cloud to deliver reliable systems at scale.
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.aside
+        <m.aside
           variants={fadeInUp(0.22, 18)}
           initial="hidden"
           animate="show"
@@ -395,7 +370,7 @@ const HeroSection = () => {
               </div>
             )}
           </div>
-        </motion.aside>
+        </m.aside>
       </div>
     </section>
   );

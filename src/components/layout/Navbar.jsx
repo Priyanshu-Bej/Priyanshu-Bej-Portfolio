@@ -1,9 +1,9 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { heroContent, navItems } from "../../constants";
+import { heroContent, navItems } from "../../constants/site";
 import ScrambleText from "../common/ScrambleText";
 import ThemeToggle from "./ThemeToggle";
 
@@ -131,7 +131,7 @@ const Navbar = () => {
             <div className="flex items-start justify-between">
               <span className="font-display text-5xl font-extrabold leading-none">PB</span>
               <span className="rounded border border-white/20 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] dark:border-black/20">
-                4.5+ yrs
+                {heroContent.stats[0].value}
               </span>
             </div>
             <p className="max-w-[11rem] text-sm font-semibold leading-tight text-white/90 dark:text-ink-strong">
@@ -221,7 +221,7 @@ const Navbar = () => {
 
         <AnimatePresence>
           {mobileOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -240,7 +240,7 @@ const Navbar = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </header>

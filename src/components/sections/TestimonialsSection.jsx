@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { FiChevronDown, FiX } from "react-icons/fi";
 
 import { certificationImagesByFile } from "../../assets";
@@ -60,7 +60,7 @@ const CertificationCard = ({ certification, index, onSelect }) => {
   const Icon = certification.icon;
 
   return (
-    <motion.button
+    <m.button
       type="button"
       variants={fadeInUp(0.04 * (index % 3), 14)}
       initial="hidden"
@@ -107,7 +107,7 @@ const CertificationCard = ({ certification, index, onSelect }) => {
           ))}
         </div>
       </div>
-    </motion.button>
+    </m.button>
   );
 };
 
@@ -228,7 +228,7 @@ const TestimonialsSection = () => {
       aria-labelledby="certifications-title"
     >
       <div className="section-shell">
-        <motion.div
+        <m.div
           variants={staggered()}
           initial="hidden"
           whileInView="show"
@@ -236,11 +236,11 @@ const TestimonialsSection = () => {
           className="section-grid-lines grid gap-6 bg-canvas-light dark:bg-canvas-dark lg:grid-cols-[0.8fr,1.2fr] lg:items-end lg:pb-8 lg:pt-4"
         >
           <div>
-            <motion.p variants={fadeInUp(0.05, 14)} className="eyebrow">
+            <m.p variants={fadeInUp(0.05, 14)} className="eyebrow">
               Certifications
-            </motion.p>
-            <motion.div style={{ y: titleY }}>
-              <motion.h2
+            </m.p>
+            <m.div style={{ y: titleY }}>
+              <m.h2
                 id="certifications-title"
                 variants={fadeInUp(0.1, 16)}
                 className="mt-4 text-balance text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[1.05]"
@@ -248,17 +248,17 @@ const TestimonialsSection = () => {
                 <ScrambleText duration={720} delay={100}>
                   Certifications that support the work, not distract from it.
                 </ScrambleText>
-              </motion.h2>
-            </motion.div>
+              </m.h2>
+            </m.div>
           </div>
-          <motion.p
+          <m.p
             variants={fadeInUp(0.16, 16)}
             className="text-pretty text-lg text-ink-muted dark:text-ink-inverse/80"
           >
             The strongest signals stay visible first: AI platforms, cloud, security,
             Flutter, IoT, and systems thinking.
-          </motion.p>
-        </motion.div>
+          </m.p>
+        </m.div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {featuredCertifications.map((certification, index) => (
@@ -296,7 +296,7 @@ const TestimonialsSection = () => {
 
           <AnimatePresence initial={false}>
             {showAll && (
-              <motion.div
+              <m.div
                 key="additional-certifications"
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
@@ -314,7 +314,7 @@ const TestimonialsSection = () => {
                     />
                   ))}
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

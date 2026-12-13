@@ -8,14 +8,12 @@ import {
 import {
   FiAward,
   FiBookOpen,
-  FiBox,
   FiCloud,
   FiCode,
   FiCpu,
   FiDatabase,
   FiLayers,
   FiShield,
-  FiTerminal,
 } from "react-icons/fi";
 import {
   SiAndroid,
@@ -36,38 +34,13 @@ import {
 } from "react-icons/si";
 import { RiOpenaiFill } from "react-icons/ri";
 
-export const navItems = [
-  { id: "home", label: "Home", path: "/" },
-  { id: "about", label: "Profile", path: "/#about" },
-  { id: "experience", label: "Experience Log", path: "/#experience" },
-  { id: "education", label: "Education Log", path: "/#education" },
-  { id: "projects", label: "Engineered Work", path: "/#projects" },
-  { id: "certifications", label: "Certifications", path: "/#certifications" },
-];
-
-export const legalLinks = [
-  { label: "Privacy Policy", path: "/privacy-policy" },
-  { label: "Terms & Conditions", path: "/terms-and-conditions" },
-];
-
-export const heroContent = {
-  eyebrow: "Senior Mobile Developer @ IRISS Inc.",
-  bio: [],
-  availability: "Engineering Enterprise Mobile, IoT, AI & Hybrid Cloud Solutions",
-  location: "Bengaluru, India",
-  toolbox: ["Flutter", "Dart", "Clean Architecture", "SOLID", "GitHub Actions"],
-  linkedin: {
-    href: "https://www.linkedin.com/in/priyanshubej/",
-    handle: "@priyanshubej",
-    label: "Connect on LinkedIn",
-  },
-  stats: [
-    { value: "4.5+ yrs", label: "Production experience" },
-    { value: "15+ apps", label: "Shipped across stores" },
-    { value: "Crores", label: "Revenue impact" },
-  ],
-  secondaryAction: { label: "Start a conversation", href: "/contact" },
-};
+export {
+  contactChannels,
+  heroContent,
+  legalLinks,
+  navItems,
+  socialLinks,
+} from "./site";
 
 export const aboutContent = {
   headline: "Mobile specialist building enterprise systems with clean architecture.",
@@ -99,7 +72,6 @@ export const experienceTimeline = [
     title: "Mobile engineering progression",
     period: "Dec 2024 – Present",
     location: "Florida, United States x Bengaluru, India | Hybrid",
-    icon: FiCpu,
     logo: companyLogos.iriss,
     logoAlt: "IRISS logo",
     summary:
@@ -133,7 +105,6 @@ export const experienceTimeline = [
     title: "Flutter Developer",
     period: "Dec 2023 – Nov 2024",
     location: "Bengaluru, India",
-    icon: FiCode,
     logo: companyLogos.kods,
     logoAlt: "Kods Technologies logo",
     bullets: [
@@ -147,7 +118,6 @@ export const experienceTimeline = [
     title: "Flutter Developer",
     period: "Dec 2022 – Dec 2023",
     location: "Bhubaneswar, India",
-    icon: FiBox,
     logo: projectLogos.typof,
     logoAlt: "Typof logo",
     bullets: [
@@ -160,7 +130,6 @@ export const experienceTimeline = [
     title: "Flutter Developer",
     period: "Mar 2022 – Dec 2022",
     location: "Remote",
-    icon: FiTerminal,
     logo: companyLogos.freelance,
     logoAlt: "Freelance developer mark",
     bullets: [
@@ -258,7 +227,6 @@ export const projects = [
     tech: ["Flutter", "NFC", "Industrial IoT", "Cloud Sync", "Push Notifications", "App Lock"],
     tags: ["IRISS", "Enterprise", "iOS + Android"],
     image: projectLogos["e-sentry-systems"],
-    preview: "app-icon",
     facts: [
       { label: "iOS version", value: "4.1.4" },
       { label: "iOS updated", value: "Nov 12, 2026" },
@@ -299,7 +267,6 @@ export const projects = [
     tech: ["Flutter", "PDF Reports", "Offline Sync", "Camera", "Cloud Sync", "Admin Workflows"],
     tags: ["IRISS", "Business", "iOS + Android"],
     image: projectLogos["iriss-sitewalk"],
-    preview: "app-icon",
     facts: [
       { label: "iOS version", value: "1.2.5" },
       { label: "iOS updated", value: "Oct 28, 2026" },
@@ -340,7 +307,6 @@ export const projects = [
     tech: ["Flutter", "Bloc", "Firebase", "ML Kit", "Hive", "GitHub Actions"],
     tags: ["Indie", "Consumer", "Android"],
     image: projectLogos["namma-karnataka"],
-    preview: "app-icon",
     facts: [
       { label: "Category", value: "Travel & Local" },
       { label: "Platform", value: "Android" },
@@ -373,7 +339,6 @@ export const projects = [
     tech: ["Flutter", "NFC", "Local Encryption", "Cloud Sync"],
     tags: ["Fintech", "Offline-first", "NFC"],
     image: projectLogos.locky,
-    preview: "app-icon",
     links: {
       live: "https://play.google.com/store/apps/details?id=com.locky.priyanshubej",
       repo: null,
@@ -394,7 +359,6 @@ export const projects = [
     tech: ["Flutter", "Node.js", "Socket.IO", "Firebase", "PhonePe SDK"],
     tags: ["Production", "Realtime", "Consumer"],
     image: projectLogos.railkafe,
-    preview: "app-icon",
     links: {
       live: "https://play.google.com/store/apps/details?id=com.railkafe.app",
       repo: null,
@@ -415,7 +379,6 @@ export const projects = [
     tech: ["Flutter", "Node.js", "Firebase", "Razorpay"],
     tags: ["Mobility", "Marketplace"],
     image: projectLogos.vdriv,
-    preview: "app-icon",
     links: {
       live: "https://apps.apple.com/in/app/vdriv-car-drivers-on-demand/id6743806441",
       repo: null,
@@ -446,7 +409,6 @@ export const projects = [
     tech: ["Flutter", "Provider", "MongoDB", "Firebase", "Razorpay"],
     tags: ["EdTech", "Product"],
     image: projectLogos["abc-learning"],
-    preview: "app-icon",
     links: {
       live: "https://github.com/Priyanshu-Bej/ABC-Learning-APP",
       repo: "https://github.com/Priyanshu-Bej/ABC-Learning-APP",
@@ -468,7 +430,6 @@ export const projects = [
     tech: ["Flutter", "REST APIs", "Firebase", "Laravel", "Node.js"],
     tags: ["B2B", "Commerce"],
     image: projectLogos.typof,
-    preview: "app-icon",
     links: {
       live: "https://play.google.com/store/apps/details?id=com.typof",
       repo: null,
@@ -496,7 +457,6 @@ export const projects = [
     tech: ["Flutter", "Firebase", "GetX", "REST APIs", "Analytics", "Invoice Templates"],
     tags: ["Business", "GST", "Billing"],
     image: projectLogos["integer-gst-billing"],
-    preview: "app-icon",
     links: {
       live: "https://play.google.com/store/apps/details?id=com.typof.integer&hl=en_US",
       repo: null,
@@ -524,7 +484,6 @@ export const projects = [
     tech: ["Flutter", "GetX", "PDF Export", "GST", "Client Management"],
     tags: ["Business", "Invoice", "Utility"],
     image: projectLogos["gst-invoice-generator"],
-    preview: "app-icon",
     facts: [
       { label: "Category", value: "Business" },
       { label: "Updated", value: "Sept 7, 2023" },
@@ -560,7 +519,6 @@ export const projects = [
     tech: ["Flutter", "GetX", "Material Design", "CSV Export", "Inventory"],
     tags: ["Productivity", "Inventory", "Utility"],
     image: projectLogos["sku-generator"],
-    preview: "app-icon",
     facts: [
       { label: "Category", value: "Productivity" },
       { label: "Updated", value: "Aug 25, 2023" },
@@ -596,7 +554,6 @@ export const projects = [
     tech: ["Flutter", "Laravel", "Firebase", "Aroga SDK"],
     tags: ["Social", "Realtime"],
     image: projectLogos["lets-fun"],
-    preview: "app-icon",
     links: {
       live: "https://play.google.com/store/apps/details?id=com.letsFun.user",
       repo: null,
@@ -624,7 +581,6 @@ export const projects = [
     tech: ["Flutter", "Provider", "Laravel", "Razorpay"],
     tags: ["Education", "B2B"],
     image: projectLogos.atoms,
-    preview: "app-icon",
     links: {
       live: "https://github.com/Priyanshu-Bej/ATOMS-Academic-School-Management-System.git",
       repo: "https://github.com/Priyanshu-Bej/ATOMS-Academic-School-Management-System.git",
@@ -756,42 +712,5 @@ export const certificationShowcase = [
     imageFile: certificationImageFiles.codekaze2023,
     featured: false,
     icon: FiCode,
-  },
-];
-
-export const socialLinks = [
-  {
-    label: "Email",
-    href: "mailto:codewithpriyanshubej@gmail.com",
-    handle: "codewithpriyanshubej@gmail.com",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/priyanshubej/",
-    handle: "@priyanshubej",
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/Priyanshu-Bej",
-    handle: "@Priyanshu-Bej",
-  },
-];
-
-export const contactChannels = [
-  {
-    type: "email",
-    label: "Email",
-    value: "codewithpriyanshubej@gmail.com",
-    href: "mailto:codewithpriyanshubej@gmail.com",
-  },
-  {
-    type: "location",
-    label: "Currently in",
-    value: "Bengaluru, India",
-  },
-  {
-    type: "freelance",
-    label: "Freelance",
-    value: "Open for collaborations",
   },
 ];

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 import { skillGroups, skillIcons } from "../../constants";
 import useParallax from "../../hooks/useParallax";
@@ -16,7 +16,7 @@ const SkillsSection = () => {
       aria-labelledby="skills-title"
     >
       <div className="grid lg:grid-cols-[17rem,1fr]">
-        <motion.div
+        <m.div
           variants={fadeInUp(0.06, 14)}
           initial="hidden"
           whileInView="show"
@@ -24,7 +24,7 @@ const SkillsSection = () => {
           className="section-grid-lines border-b border-line-light bg-canvas-light px-5 py-12 dark:border-line-dark dark:bg-canvas-dark sm:px-8 lg:self-start lg:border-b-0 lg:border-r lg:px-8 lg:py-16"
         >
           <p className="eyebrow">Capability Index</p>
-          <motion.h2
+          <m.h2
             id="skills-title"
             className="mt-5 text-balance text-[clamp(2rem,5vw,4.5rem)] font-extrabold leading-[0.95] lg:[writing-mode:vertical-rl]"
             style={{ y: titleY }}
@@ -32,18 +32,18 @@ const SkillsSection = () => {
             <ScrambleText duration={700} delay={100}>
               Stack, systems, release.
             </ScrambleText>
-          </motion.h2>
-        </motion.div>
+          </m.h2>
+        </m.div>
 
         <div>
-          <motion.div
+          <m.div
             variants={staggered(0.08, 0.12)}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: "some" }}
           >
             {skillGroups.map(({ title, description, items }, index) => (
-              <motion.article
+              <m.article
                 key={title}
                 variants={fadeInUp(0.04 * index, 14)}
                 className="grid gap-8 border-b border-line-light px-5 py-10 dark:border-line-dark sm:px-8 lg:grid-cols-[0.55fr,1.45fr] lg:px-12"
@@ -67,11 +67,11 @@ const SkillsSection = () => {
                     </span>
                   ))}
                 </div>
-              </motion.article>
+              </m.article>
             ))}
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             variants={fadeInUp(0.14, 16)}
             initial="hidden"
             whileInView="show"
@@ -104,7 +104,7 @@ const SkillsSection = () => {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

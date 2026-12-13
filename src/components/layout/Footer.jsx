@@ -1,34 +1,19 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
-import { legalLinks, navItems, socialLinks } from "../../constants";
+import { legalLinks, navItems, socialLinks } from "../../constants/site";
+import { copyText } from "../../utils/clipboard";
 
 const Footer = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const copyWithSelection = (email) => {
-    const field = document.createElement("textarea");
-    field.value = email;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    document.body.appendChild(field);
-    field.select();
-    document.execCommand("copy");
-    field.remove();
-  };
 
   const copyEmail = async (event, email) => {
     event.preventDefault();
 
     try {
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        copyWithSelection(email);
-      }
+      await copyText(email);
     } catch {
-      copyWithSelection(email);
+      return;
     }
 
     setCopiedEmail(true);
