@@ -92,6 +92,7 @@ const projectLogoFiles = Object.freeze({
   "sku-generator": "sku-generator.png",
   "lets-fun": "lets-fun.png",
   atoms: "atoms.png",
+  "namma-karnataka": "namma-karnataka.png",
 });
 
 const projectLogos = Object.freeze(
